@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>عيادتي | Ayadaty</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  padding: 25px 15px;
+
+  font-family: Tahoma, Arial, sans-serif;
+
+  background: #f0f7f6;
+
+  color: #173b39;
+
+}
+
+.container {
+
+  max-width: 460px;
+
+  margin: 20px auto;
+
+}
+
+.header {
+
+  text-align: center;
+
+  margin-bottom: 25px;
+
+}
+
+.logo {
+
+  width: 85px;
+
+  height: 85px;
+
+  margin: auto;
+
+  background: #0f766e;
+
+  border-radius: 25px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  box-shadow: 0 8px 20px #0f766e30;
+
+}
+
+.logo svg {
+
+  width: 58px;
+
+  height: 58px;
+
+}
+
+.brand {
+
+  font-size: 31px;
+
+  font-weight: bold;
+
+  color: #0f766e;
+
+  margin-top: 12px;
+
+}
+
+.english {
+
+  color: #64748b;
+
+  font-size: 17px;
+
+  direction: ltr;
+
+  margin-top: 4px;
+
+  letter-spacing: 1px;
+
+}
+
+.subtitle {
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  margin-top: 12px;
+
+}
+
+.card {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  box-shadow: 0 8px 30px #0000000b;
+
+}
+
+h2 {
+
+  font-size: 20px;
+
+  color: #0f766e;
+
+  margin-top: 0;
+
+}
+
+.description {
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+
+}
+
+label {
+
+  display: block;
+
+  margin-top: 17px;
+
+  font-weight: bold;
+
+  font-size: 14px;
+
+}
+
+input {
+
+  width: 100%;
+
+  padding: 13px;
+
+  margin-top: 8px;
+
+  border: 1px solid #dce7e5;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  outline: none;
+
+}
+
+input:focus {
+
+  border-color: #0f766e;
+
+}
+
+button {
+
+  width: 100%;
+
+  padding: 14px;
+
+  margin-top: 23px;
+
+  background: #0f766e;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 11px;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+}
+
+button:disabled {
+
+  background: #94a3b8;
+
+}
+
+#msg {
+
+  text-align: center;
+
+  margin-top: 15px;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+
+}
+
+.footer {
+
+  text-align: center;
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  margin-top: 22px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+
+    <div class="logo">
+
+      <svg viewBox="0 0 64 64" fill="none">
+
+        <path d="M28 12h8v16h16v8H36v16h-8V36H12v-8h16V12Z"
+
+          fill="white"/>
+
+      </svg>
+
+    </div>
+
+    <div class="brand">عيادتي</div>
+
+    <div class="english">Ayadaty</div>
+
+    <div class="subtitle">
+
+      صحتك تهمنا .. احجز بسهولة ومن غير انتظار
+
+    </div>
+
+  </div>
+
+  <div class="card">
+
+    <h2>رشّح دكتورك المفضل</h2>
+
+    <div class="description">
+
+      ساعدنا نوصل لأفضل الدكاترة في منطقتك.
+
+      اكتب بيانات الدكتور وسيتم تسجيل ترشيحك.
+
+    </div>
+
+    <form id="docForm">
+
+      <label>التخصص الطبي</label>
+
+      <input type="text" name="specialty"
+
+      required placeholder="مثال: باطنة، أطفال، عظام">
+
+      <label>اسم الدكتور</label>
+
+      <input type="text" name="doctor_name"
+
+      required placeholder="اسم الدكتور">
+
+      <label>المكان أو العنوان</label>
+
+      <input type="text" name="location"
+
+      required placeholder="القرية أو المدينة أو العنوان">
+
+      <label>رقم التليفون</label>
+
+      <input type="text" name="phone"
+
+      placeholder="اختياري">
+
+      <button type="submit" id="btn">
+
+        إرسال الترشيح
+
+      </button>
+
+      <div id="msg"></div>
+
+    </form>
+
+  </div>
+
+  <div class="footer">
+
+    © 2026 Ayadaty | عيادتي
+
+    <br>
+
+    نهتم بصحتك ووقتك
+
+  </div>
+
+</div>
+
+<script>
+
+const SCRIPT_URL =
+
+"https://script.google.com/macros/s/AKfycbykY_A_WNOJXx49nK5beesp2AEF59IEX3Hc48i8kL5CwTeiq7aI55NyE5xFaAMEx3r7w/exec";
+
+const form = document.getElementById("docForm");
+
+const btn = document.getElementById("btn");
+
+const msg = document.getElementById("msg");
+
+form.addEventListener("submit", async (e) => {
+
+  e.preventDefault();
+
+  btn.disabled = true;
+
+  msg.style.color = "#475569";
+
+  msg.textContent = "جاري إرسال الترشيح...";
+
+  const params = new URLSearchParams(new FormData(form));
+
+  try {
+
+    await fetch(SCRIPT_URL, {
+
+      method: "POST",
+
+      mode: "no-cors",
+
+      body: params
+
+    });
+
+    msg.style.color = "#0f766e";
+
+    msg.textContent =
+
+      "تم إرسال الطلب. يرجى التأكد من تسجيله في النظام.";
+
+    form.reset();
+
+  } catch (error) {
+
+    msg.style.color = "red";
+
+    msg.textContent =
+
+      "حدث خطأ أثناء الإرسال، حاول مرة أخرى.";
+
+  } finally {
+
+    btn.disabled = false;
+
+  }
+
+});
+
+</script>
+
+</body>
+
+</html>
